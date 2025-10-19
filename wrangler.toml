@@ -1,0 +1,19 @@
+name = "cf_ai_explainmyerror"
+main = "src/index.js"
+compatibility_date = "2025-10-01"
+
+[ai]
+binding = "AI" # Workers AI binding
+
+[durable_objects]
+bindings = [
+  { name = "CHAT_SESSIONS", class_name = "ChatSession" }
+]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ChatSession"]
+
+[vars]
+APP_NAME = "cf_ai_explainmyerror"
+MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
